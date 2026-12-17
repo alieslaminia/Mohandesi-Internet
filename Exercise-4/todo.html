@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمرین ۲ | فهرست کارهای روزانه</title>
+
+  <!-- فونت فارسی (در صورت نبود اینترنت، فونت‌های سیستمی جایگزین می‌شوند) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-todo">
+  <main class="app" aria-labelledby="app-title">
+    <header class="app__header">
+      <p class="eyebrow">تمرین دوم — JavaScript</p>
+      <h1 id="app-title">کارهای روزانهٔ من</h1>
+      <p class="description">
+        کار جدید را بنویس و با دکمهٔ + به فهرست اضافه کن. با کلیک روی هر کار، خط‌خورده
+        (انجام‌شده) می‌شود و با دکمهٔ × از فهرست حذف می‌شود.
+      </p>
+    </header>
+
+    <!-- افزودن کار جدید: تکست‌باکس + دکمهٔ به‌علاوه -->
+    <form class="composer" id="task-form" autocomplete="off">
+      <label class="visually-hidden" for="task-input">عنوان کار جدید</label>
+      <input
+        class="composer__input"
+        id="task-input"
+        type="text"
+        maxlength="120"
+        placeholder="مثلاً: انجام تکلیف وب"
+      />
+      <button class="composer__add" type="submit" aria-label="افزودن کار">+</button>
+    </form>
+
+    <section class="status" aria-live="polite">
+      <span class="status__text" id="status-text">هیچ کاری در فهرست نیست</span>
+      <div class="progress" role="presentation">
+        <span class="progress__fill" id="progress-bar"></span>
+      </div>
+    </section>
+
+    <p class="empty" id="empty-state">فهرست خالی است؛ اولین کارت را اضافه کن.</p>
+
+    <!-- کارها به ترتیب افزودن، از بالا به پایین نمایش داده می‌شوند -->
+    <ul class="task-list" id="task-list"></ul>
+
+    <footer class="tips">
+      راهنما: کلیک روی متن کار = انجام‌شده / انجام‌نشده &nbsp;·&nbsp; دکمهٔ × = حذف کار
+    </footer>
+  </main>
+
+  <script src="todo.js"></script>
+</body>
+</html>

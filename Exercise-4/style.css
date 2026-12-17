@@ -1,0 +1,737 @@
+/* ==========================================================
+   تمرین چهارم — مهندسی اینترنت
+   استایل مشترک سه صفحه: index.html ، calculator.html ، todo.html
+   ========================================================== */
+
+/* ----------------------------------------------------------
+   پایهٔ مشترک
+   ---------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+}
+
+/* تیتر کوچک بالای عنوان در صفحه‌های تمرین */
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--eyebrow, var(--accent));
+}
+
+/* توضیح زیر عنوان */
+.description {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+/* ==========================================================
+   صفحهٔ ماشین حساب (calculator.html)
+   تم تیره با گرادیان بنفش/آبی
+   ========================================================== */
+
+.page-calc {
+  --bg: #0a0e1c;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-strong: rgba(0, 0, 0, 0.35);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #e9edf9;
+  --muted: #93a0bf;
+  --accent: #7b8cff;
+  --accent-2: #b26bff;
+  --danger: #ff8393;
+
+  display: grid;
+  place-items: center;
+  padding: 40px 18px;
+  color: var(--text);
+  color-scheme: dark;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(123, 140, 255, 0.28), transparent 62%),
+    radial-gradient(760px 480px at 96% 108%, rgba(178, 107, 255, 0.24), transparent 62%),
+    var(--bg);
+}
+
+/* ---------- کارت اصلی ---------- */
+
+.calculator {
+  width: min(540px, 100%);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.calculator__header {
+  margin-bottom: 22px;
+}
+
+.calculator__header h1 {
+  margin: 0 0 10px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- نمایشگر ---------- */
+
+.display {
+  padding: 22px 20px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface-strong);
+  text-align: center;
+}
+
+.display__expression {
+  margin: 0 0 6px;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+  /* عبارت ریاضی باید چپ‌به‌راست نمایش داده شود */
+  direction: ltr;
+}
+
+.display__result {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.display__result.is-error {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.display__message {
+  margin: 10px 0 0;
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------- دکمهٔ اصلی ---------- */
+
+.start-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0a0e1c;
+  cursor: pointer;
+  background: linear-gradient(135deg, #9fb0ff, #c98dff);
+  box-shadow: 0 12px 28px rgba(123, 140, 255, 0.32);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.start-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(123, 140, 255, 0.42);
+}
+
+.start-btn:active {
+  transform: translateY(0);
+}
+
+.start-btn:focus-visible {
+  outline: 3px solid rgba(159, 176, 255, 0.55);
+  outline-offset: 3px;
+}
+
+/* ---------- تاریخچه ---------- */
+
+.history {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.history__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.history__head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.link-btn {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.link-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.history__empty {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6f7c9b;
+}
+
+.history__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.history__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.history__item .item-expression {
+  color: var(--muted);
+  /* عبارت ریاضی چپ‌به‌راست خوانده می‌شود */
+  direction: ltr;
+}
+
+.history__item .item-result {
+  font-weight: 700;
+  color: #b9c4ff;
+}
+
+.history__list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history__list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- موبایل ---------- */
+
+@media (max-width: 480px) {
+  .calculator {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .calculator__header h1 {
+    font-size: 1.4rem;
+  }
+}
+
+
+/* ==========================================================
+   صفحهٔ فهرست کارها (todo.html)
+   تم روشن با رنگ تأکید فیروزه‌ای
+   ========================================================== */
+
+.page-todo {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --border: #e3e9f2;
+  --text: #1c2434;
+  --muted: #6b7891;
+  --accent: #12b39a;
+  --accent-dark: #0d8e7c;
+  --accent-soft: #e6f8f4;
+  --danger: #e4576b;
+  --danger-soft: #fdecef;
+  --eyebrow: #0d8e7c;
+
+  display: grid;
+  place-items: center;
+  padding: 40px 18px;
+  color: var(--text);
+  background:
+    radial-gradient(720px 420px at 6% -8%, rgba(18, 179, 154, 0.16), transparent 60%),
+    radial-gradient(700px 420px at 100% 104%, rgba(96, 145, 255, 0.14), transparent 60%),
+    var(--bg);
+}
+
+/* ---------- کارت اصلی ---------- */
+
+.app {
+  width: min(600px, 100%);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: 0 24px 60px rgba(28, 36, 52, 0.12);
+}
+
+.app__header {
+  margin-bottom: 22px;
+}
+
+.app__header h1 {
+  margin: 0 0 10px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- افزودن کار ---------- */
+
+.composer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.composer__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #f8fafd;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.composer__input::placeholder {
+  color: #9aa6bc;
+}
+
+.composer__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(18, 179, 154, 0.14);
+}
+
+.composer.is-invalid .composer__input {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(228, 87, 107, 0.14);
+}
+
+.composer__add {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), #35c9a8);
+  box-shadow: 0 10px 22px rgba(18, 179, 154, 0.3);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.composer__add:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 14px 26px rgba(18, 179, 154, 0.36);
+}
+
+.composer__add:active {
+  transform: scale(0.96);
+}
+
+.composer__add:focus-visible {
+  outline: 3px solid rgba(18, 179, 154, 0.45);
+  outline-offset: 3px;
+}
+
+/* ---------- نوار وضعیت ---------- */
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.status__text {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.progress {
+  flex: 1 1 auto;
+  height: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #edf1f7;
+}
+
+.progress__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), #5ad6b4);
+  transition: width 0.3s ease;
+}
+
+/* ---------- فهرست کارها ---------- */
+
+.empty {
+  margin: 8px 0 0;
+  padding: 18px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.task-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fbfcfe;
+  transition: border-color 0.18s ease, background 0.18s ease, opacity 0.2s ease,
+    transform 0.2s ease;
+  animation: enter 0.24s ease both;
+}
+
+.task:hover {
+  border-color: #cdd8e8;
+  background: #ffffff;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* متن کار به‌صورت دکمه است تا با کیبورد هم قابل استفاده باشد */
+.task__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 12px 4px;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: right;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  word-break: break-word;
+  transition: color 0.18s ease;
+}
+
+.task__label:hover {
+  color: var(--accent-dark);
+}
+
+.task__label:focus-visible {
+  outline: 2px solid rgba(18, 179, 154, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* وضعیت «انجام‌شده»: خط روی متن */
+.task.is-done {
+  background: var(--accent-soft);
+  border-color: #c6ece3;
+}
+
+.task.is-done .task__label {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(18, 179, 154, 0.75);
+}
+
+/* دکمهٔ حذف */
+.task__delete {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #98a4b8;
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.task__delete:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.task__delete:focus-visible {
+  outline: 2px solid rgba(228, 87, 107, 0.45);
+  outline-offset: 2px;
+}
+
+/* انیمیشن حذف */
+.task.is-removing {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+/* ---------- پانویس ---------- */
+
+.tips {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.9;
+  color: #93a0b6;
+}
+
+/* ---------- موبایل ---------- */
+
+@media (max-width: 480px) {
+  .app {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .app__header h1 {
+    font-size: 1.4rem;
+  }
+
+  .status {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
+
+
+/* ==========================================================
+   صفحهٔ فهرست تمرین‌ها (index.html)
+   ========================================================== */
+
+.page-home {
+  --ink: #14171f;
+  --muted: #6d7686;
+  --line: #e4e7ee;
+  --paper: #f7f8fb;
+  --teal: #12b39a;
+  --indigo: #6c7bff;
+
+  padding: 64px 24px 56px;
+  color: var(--ink);
+  background:
+    radial-gradient(880px 520px at 88% -12%, rgba(108, 123, 255, 0.13), transparent 62%),
+    radial-gradient(760px 520px at 4% 104%, rgba(18, 179, 154, 0.12), transparent 62%),
+    var(--paper);
+}
+
+.hub {
+  width: min(940px, 100%);
+  margin: 0 auto;
+}
+
+.hub__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hub__badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.hub__title {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.hub__lead {
+  margin: 0 0 44px;
+  max-width: 46ch;
+  font-size: 1rem;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: #cfd6e4;
+  box-shadow: 0 22px 46px rgba(20, 23, 31, 0.1);
+}
+
+.hub-card:focus-visible {
+  outline: 3px solid rgba(108, 123, 255, 0.4);
+  outline-offset: 3px;
+}
+
+.hub-card__index {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.hub-card__title {
+  margin: 14px 0 10px;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.hub-card__text {
+  flex: 1 1 auto;
+  margin: 0 0 26px;
+  font-size: 0.9rem;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+.hub-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.hub-card__cta::after {
+  content: "←";
+  font-size: 1rem;
+  transition: transform 0.22s ease;
+}
+
+.hub-card:hover .hub-card__cta::after {
+  transform: translateX(-4px);
+}
+
+.hub-card--calc .hub-card__cta {
+  color: var(--indigo);
+}
+
+.hub-card--todo .hub-card__cta {
+  color: #0d8e7c;
+}
+
+.hub__foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  line-height: 1.9;
+  color: #98a1b0;
+}
+
+@media (max-width: 700px) {
+  .page-home {
+    padding: 44px 18px 40px;
+  }
+
+  .hub__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub__lead {
+    margin-bottom: 32px;
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمرین ۱ | ماشین حساب با prompt</title>
+
+  <!-- فونت فارسی (در صورت نبود اینترنت، فونت‌های سیستمی جایگزین می‌شوند) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-calc">
+  <main class="calculator" aria-labelledby="app-title">
+    <header class="calculator__header">
+      <p class="eyebrow">تمرین اول — JavaScript</p>
+      <h1 id="app-title">ماشین حساب سه‌پرسشی</h1>
+      <p class="description">
+        با زدن دکمهٔ زیر، برنامه به ترتیب «عدد اول»، «عملگر» و «عدد دوم» را می‌پرسد
+        و نتیجه را همین‌جا چاپ می‌کند.
+      </p>
+    </header>
+
+    <section class="display" aria-live="polite">
+      <p class="display__expression" id="expression">آمادهٔ محاسبه</p>
+      <p class="display__result" id="result">—</p>
+      <p class="display__message" id="message"></p>
+    </section>
+
+    <button class="start-btn" id="start-btn" type="button">شروع محاسبه</button>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="history__head">
+        <h2 id="history-title">تاریخچهٔ محاسبه‌ها</h2>
+        <button class="link-btn" id="clear-history" type="button">پاک کردن</button>
+      </div>
+      <p class="history__empty" id="history-empty">هنوز محاسبه‌ای انجام نشده است.</p>
+      <ul class="history__list" id="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
